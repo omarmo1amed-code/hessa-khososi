@@ -1,0 +1,208 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Student or administrator profile and learning preferences",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID" },
+        "displayName": { "type": "string", "description": "Student display name" },
+        "email": { "type": "string", "description": "Account email" },
+        "stage": { "type": "string", "enum": ["prep", "secondary"], "description": "Educational stage" },
+        "grade": { "type": "integer", "description": "Grade code 1-3 prep, 4-6 secondary" },
+        "governorate": { "type": "string", "description": "Optional Egyptian governorate" },
+        "voicePreference": { "type": "string", "enum": ["male", "female"], "description": "Preferred tutor voice" },
+        "speechRate": { "type": "number", "description": "TTS reading speed 0.7 to 1.5" },
+        "darkModePref": { "type": "string", "enum": ["system", "light", "dark"] },
+        "soundEffectsEnabled": { "type": "boolean" },
+        "notificationsEnabled": { "type": "boolean" },
+        "minorFlag": { "type": "boolean" },
+        "guardianConsent": { "type": "boolean" },
+        "termsAccepted": { "type": "boolean" },
+        "role": { "type": "string", "enum": ["student", "admin", "founder"] },
+        "planId": { "type": "string" },
+        "messagesUsed": { "type": "integer" },
+        "voiceSecondsUsed": { "type": "integer" },
+        "filesUploadedCount": { "type": "integer" },
+        "storiesGeneratedCount": { "type": "integer" },
+        "accountSuspended": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp" }
+      },
+      "required": ["userId", "displayName", "stage", "grade", "role", "planId", "createdAt", "updatedAt"]
+    },
+    "Conversation": {
+      "title": "Conversation",
+      "description": "AI tutoring chat conversation thread",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "subject": { "type": "string" },
+        "grade": { "type": "integer" },
+        "lastMessagePreview": { "type": "string" },
+        "messageCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "subject", "grade", "messageCount", "createdAt", "updatedAt"]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Single message inside a tutoring conversation",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "senderRole": { "type": "string", "enum": ["user", "model"] },
+        "content": { "type": "string" },
+        "attachmentName": { "type": "string" },
+        "attachmentType": { "type": "string" },
+        "sourceTag": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "senderRole", "content", "createdAt"]
+    },
+    "QuizAttempt": {
+      "title": "QuizAttempt",
+      "description": "Completed educational quiz attempt and performance summary",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "subject": { "type": "string" },
+        "lessonTitle": { "type": "string" },
+        "difficulty": { "type": "string", "enum": ["easy", "medium", "hard"] },
+        "totalQuestions": { "type": "integer" },
+        "correctAnswers": { "type": "integer" },
+        "percentage": { "type": "integer" },
+        "weakTopics": { "type": "string" },
+        "strongTopics": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "subject", "lessonTitle", "difficulty", "totalQuestions", "correctAnswers", "percentage", "createdAt"]
+    },
+    "StudyTask": {
+      "title": "StudyTask",
+      "description": "Daily study goal or homework reminder",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "subject": { "type": "string" },
+        "dueDateLabel": { "type": "string" },
+        "priority": { "type": "string", "enum": ["low", "medium", "high"] },
+        "completed": { "type": "boolean" },
+        "notes": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "subject", "priority", "completed", "createdAt", "updatedAt"]
+    },
+    "StoryRecord": {
+      "title": "StoryRecord",
+      "description": "Saved interactive educational story",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "topic": { "type": "string" },
+        "genre": { "type": "string" },
+        "sceneSummary": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "topic", "genre", "sceneSummary", "createdAt"]
+    },
+    "UploadedFileMeta": {
+      "title": "UploadedFileMeta",
+      "description": "Metadata for an analyzed student file",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "fileName": { "type": "string" },
+        "mimeType": { "type": "string" },
+        "sizeBytes": { "type": "integer" },
+        "analysisTask": { "type": "string" },
+        "summaryPreview": { "type": "string" },
+        "status": { "type": "string", "enum": ["processed", "failed"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "fileName", "mimeType", "sizeBytes", "status", "createdAt"]
+    },
+    "CurriculumSource": {
+      "title": "CurriculumSource",
+      "description": "Structured Egyptian curriculum lesson source for RAG grounding",
+      "type": "object",
+      "properties": {
+        "stage": { "type": "string", "enum": ["prep", "secondary"] },
+        "grade": { "type": "integer" },
+        "subject": { "type": "string" },
+        "unitTitle": { "type": "string" },
+        "lessonTitle": { "type": "string" },
+        "academicYear": { "type": "string" },
+        "referenceName": { "type": "string" },
+        "contentSummary": { "type": "string" },
+        "keyPoints": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["stage", "grade", "subject", "unitTitle", "lessonTitle", "academicYear", "referenceName", "contentSummary", "createdAt", "updatedAt"]
+    },
+    "SubscriptionPlan": {
+      "title": "SubscriptionPlan",
+      "description": "Subscription tier definition and quotas",
+      "type": "object",
+      "properties": {
+        "titleAr": { "type": "string" },
+        "priceEgp": { "type": "integer" },
+        "billingCycle": { "type": "string", "enum": ["free", "monthly", "yearly"] },
+        "messageLimit": { "type": "integer" },
+        "voiceMinutesLimit": { "type": "integer" },
+        "filesLimit": { "type": "integer" },
+        "storiesLimit": { "type": "integer" },
+        "features": { "type": "string" },
+        "active": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["titleAr", "priceEgp", "billingCycle", "messageLimit", "voiceMinutesLimit", "filesLimit", "storiesLimit", "active", "updatedAt"]
+    },
+    "AnswerReport": {
+      "title": "AnswerReport",
+      "description": "Student report of an inaccurate or inappropriate AI response",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "conversationId": { "type": "string" },
+        "messageExcerpt": { "type": "string" },
+        "reason": { "type": "string" },
+        "status": { "type": "string", "enum": ["open", "reviewed", "resolved"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "messageExcerpt", "reason", "status", "createdAt"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Administrative action audit log",
+      "type": "object",
+      "properties": {
+        "adminUid": { "type": "string" },
+        "action": { "type": "string" },
+        "targetId": { "type": "string" },
+        "details": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["adminUid", "action", "targetId", "details", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": { "schema": "UserProfile", "description": "Student profile & quotas" },
+    "/users/{userId}/conversations/{convId}": { "schema": "Conversation", "description": "Saved tutor conversations" },
+    "/users/{userId}/conversations/{convId}/messages/{messageId}": { "schema": "ChatMessage", "description": "Messages in a conversation" },
+    "/users/{userId}/quizAttempts/{attemptId}": { "schema": "QuizAttempt", "description": "Quiz attempt records" },
+    "/users/{userId}/studyTasks/{taskId}": { "schema": "StudyTask", "description": "Student study tasks" },
+    "/users/{userId}/stories/{storyId}": { "schema": "StoryRecord", "description": "Saved educational stories" },
+    "/users/{userId}/uploadedFiles/{fileId}": { "schema": "UploadedFileMeta", "description": "Analyzed file metadata" },
+    "/curriculum_sources/{sourceId}": { "schema": "CurriculumSource", "description": "RAG curriculum library" },
+    "/plans/{planId}": { "schema": "SubscriptionPlan", "description": "Configurable subscription plans" },
+    "/reports/{reportId}": { "schema": "AnswerReport", "description": "Reported AI responses" },
+    "/audit_logs/{logId}": { "schema": "AuditLog", "description": "Founder/admin audit trail" }
+  }
+}
